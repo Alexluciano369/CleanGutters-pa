@@ -8,9 +8,11 @@ const corsHeaders = {
     "Content-Type, Authorization, X-Client-Info, Apikey",
 };
 
-const NOTIFY_EMAIL = "cleangutters2008@gmail.com";
-const FROM_ADDRESS = "CleanGutters Leads <onboarding@resend.dev>";
+const NOTIFY_EMAIL = Deno.env.get("NORTH_WALES_LEAD_EMAIL") || "cleangutters2008@gmail.com";
+const FROM_ADDRESS =
+  Deno.env.get("LEAD_FROM_ADDRESS") || "CleanGutters Leads <onboarding@resend.dev>";
 const EMAIL_TIMEOUT_MS = 15000;
+const EMAIL_MAX_ATTEMPTS = 3;
 const MAX_FIELD_LENGTH = 2000;
 const REQUIRED_FIELDS = [
   "submission_id",
@@ -88,16 +90,12 @@ ${tableRows}
 </table>`;
 }
 
-async function sendNotification(
+async function sendEmailOnce(
+  apiKey: string,
   submissionId: string,
+  attempt: number,
   lead: Record<string, string | undefined>,
-): Promise<{ ok: boolean; emailId?: string }> {
-  const apiKey = Deno.env.get("RESEND_API_KEY");
-  if (!apiKey) {
-    console.error("RESEND_API_KEY is not configured");
-    return { ok: false };
-  }
-
+): Promise<{ ok: boolean; emailId?: string; error?: string }> {
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -117,14 +115,43 @@ async function sendNotification(
 
     const responseBody = await response.json().catch(() => ({}));
     if (!response.ok) {
-      console.error(`Resend rejected notification (${response.status}):`, JSON.stringify(responseBody));
-      return { ok: false };
+      const message =
+        typeof responseBody.message === "string"
+          ? responseBody.message
+          : JSON.stringify(responseBody);
+      console.error(`Resend rejected notification (${response.status}):`, message);
+      return { ok: false, error: `HTTP ${response.status}: ${message}`.slice(0, 500) };
     }
     return { ok: true, emailId: typeof responseBody.id === "string" ? responseBody.id : undefined };
   } catch (err) {
-    console.error("Resend request failed:", err instanceof Error ? err.message : err);
-    return { ok: false };
+    const message = err instanceof Error ? err.message : String(err);
+    console.error(`Resend request failed (attempt ${attempt}):`, message);
+    return { ok: false, error: `Network error: ${message}`.slice(0, 500) };
   }
+}
+
+async function sendNotification(
+  submissionId: string,
+  lead: Record<string, string | undefined>,
+): Promise<{ ok: boolean; emailId?: string; error?: string; attempts: number }> {
+  const apiKey = Deno.env.get("RESEND_API_KEY");
+  if (!apiKey) {
+    console.error("RESEND_API_KEY is not configured");
+    return { ok: false, error: "RESEND_API_KEY is not configured", attempts: 0 };
+  }
+
+  let lastError: string | undefined;
+  let attempts = 0;
+  while (attempts < EMAIL_MAX_ATTEMPTS) {
+    attempts += 1;
+    const result = await sendEmailOnce(apiKey, submissionId, attempts, lead);
+    if (result.ok) return { ok: true, emailId: result.emailId, attempts };
+    lastError = result.error;
+    if (attempts < EMAIL_MAX_ATTEMPTS) {
+      await new Promise((resolve) => setTimeout(resolve, 1000 * attempts));
+    }
+  }
+  return { ok: false, error: lastError, attempts };
 }
 
 Deno.serve(async (req: Request) => {
@@ -217,6 +244,8 @@ Deno.serve(async (req: Request) => {
       .update({
         email_status: notification.ok ? "sent" : "failed",
         email_id: notification.emailId ?? null,
+        email_error: notification.error ?? null,
+        email_attempts: notification.attempts,
       })
       .eq("id", stored.id);
     if (updated.error) console.error("Could not record email status:", updated.error.message);
