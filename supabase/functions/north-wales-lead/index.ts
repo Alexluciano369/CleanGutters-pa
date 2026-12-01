@@ -8,7 +8,8 @@ const corsHeaders = {
     "Content-Type, Authorization, X-Client-Info, Apikey",
 };
 
-const NOTIFY_EMAIL = Deno.env.get("NORTH_WALES_LEAD_EMAIL") || "cleangutters2008@gmail.com";
+const NOTIFY_EMAIL = "cleangutters2008@gmail.com";
+const NOTIFY_EMAIL_SETTING_KEY = "lead_notify_email";
 const FROM_ADDRESS =
   Deno.env.get("LEAD_FROM_ADDRESS") || "CleanGutters Leads <onboarding@resend.dev>";
 const EMAIL_TIMEOUT_MS = 15000;
@@ -90,10 +91,25 @@ ${tableRows}
 </table>`;
 }
 
+async function getNotifyEmail(supabase: ReturnType<typeof createClient>): Promise<string> {
+  const { data, error } = await supabase
+    .from("app_settings")
+    .select("value")
+    .eq("key", NOTIFY_EMAIL_SETTING_KEY)
+    .maybeSingle();
+  if (error) {
+    console.error("Could not read notification email setting:", error.message);
+    return NOTIFY_EMAIL;
+  }
+  const value = typeof data?.value === "string" ? data.value.trim() : "";
+  return value.length > 0 ? value : NOTIFY_EMAIL;
+}
+
 async function sendEmailOnce(
   apiKey: string,
   submissionId: string,
   attempt: number,
+  notifyEmail: string,
   lead: Record<string, string | undefined>,
 ): Promise<{ ok: boolean; emailId?: string; error?: string }> {
   try {
@@ -106,7 +122,7 @@ async function sendEmailOnce(
       },
       body: JSON.stringify({
         from: FROM_ADDRESS,
-        to: [NOTIFY_EMAIL],
+        to: [notifyEmail],
         subject: `New Lead: ${lead.name} — Pennsylvania`,
         html: notificationHtml(lead),
       }),
@@ -132,6 +148,7 @@ async function sendEmailOnce(
 
 async function sendNotification(
   submissionId: string,
+  notifyEmail: string,
   lead: Record<string, string | undefined>,
 ): Promise<{ ok: boolean; emailId?: string; error?: string; attempts: number }> {
   const apiKey = Deno.env.get("RESEND_API_KEY");
@@ -144,7 +161,7 @@ async function sendNotification(
   let attempts = 0;
   while (attempts < EMAIL_MAX_ATTEMPTS) {
     attempts += 1;
-    const result = await sendEmailOnce(apiKey, submissionId, attempts, lead);
+    const result = await sendEmailOnce(apiKey, submissionId, attempts, notifyEmail, lead);
     if (result.ok) return { ok: true, emailId: result.emailId, attempts };
     lastError = result.error;
     if (attempts < EMAIL_MAX_ATTEMPTS) {
@@ -237,7 +254,8 @@ Deno.serve(async (req: Request) => {
       return json({ success: true, id: stored.id, duplicate: true }, 200);
     }
 
-    const notification = await sendNotification(submissionId, lead);
+    const notifyEmail = await getNotifyEmail(supabase);
+    const notification = await sendNotification(submissionId, notifyEmail, lead);
 
     const updated = await supabase
       .from("leads")
