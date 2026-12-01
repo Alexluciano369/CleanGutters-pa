@@ -268,11 +268,10 @@ Deno.serve(async (req: Request) => {
       .eq("id", stored.id);
     if (updated.error) console.error("Could not record email status:", updated.error.message);
 
+    // The lead is saved at this point; report success to the visitor even if
+    // the notification email failed, so they never resubmit over a lost email.
     if (!notification.ok) {
-      return json(
-        { success: false, stage: "email", error: "Notification email was not accepted" },
-        502,
-      );
+      return json({ success: true, id: stored.id, email_accepted: false }, 200);
     }
 
     return json({ success: true, id: stored.id, email_accepted: true }, 200);
