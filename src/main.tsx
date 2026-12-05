@@ -1,5 +1,5 @@
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App.tsx';
 import { GuardOffer } from './components/GuardOffer.tsx';
 import { ServiceLandingPage } from './pages/ServiceLandingPage.tsx';
@@ -31,7 +31,12 @@ function NotFoundPage() {
   );
 }
 
-createRoot(document.getElementById('root')!).render(
+const rootEl = document.getElementById('root');
+if (!rootEl) {
+  throw new Error('Root element missing');
+}
+
+const tree = (
   <StrictMode>
     {legalRoutes.has(path) ? (
       <App />
@@ -45,3 +50,9 @@ createRoot(document.getElementById('root')!).render(
     )}
   </StrictMode>
 );
+
+if (rootEl.dataset.prerendered === 'true') {
+  hydrateRoot(rootEl, tree);
+} else {
+  createRoot(rootEl).render(tree);
+}
