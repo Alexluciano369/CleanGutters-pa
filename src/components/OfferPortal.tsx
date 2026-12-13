@@ -23,10 +23,8 @@ export function OfferPortal() {
 
   return createPortal(
     <div className="mb-5 rounded-xl border-2 border-emerald-500 bg-emerald-50 p-4 text-slate-950">
-      <p className="text-xs font-black uppercase tracking-wider text-emerald-800">Fall installation offer</p>
-      <p className="mt-1 text-2xl font-black">$250 Off Gutter Guards</p>
-      <p className="mt-1 text-sm font-bold">Or 10% off for seniors and military—whichever saves more.</p>
-      <p className="mt-2 text-xs leading-relaxed text-slate-600">New installations only. Offers cannot be combined.</p>
+      <p className="text-xs font-black uppercase tracking-wider text-emerald-800">Gutter guard installation offer</p>
+      <p className="mt-1 text-2xl font-black">{"Veterans & Seniors: $250 or 10% off, whichever is greater"}</p>
     </div>,
     mount,
   );

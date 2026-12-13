@@ -84,11 +84,10 @@ export function LeadForm() {
           North Wales &amp; Nearby Pennsylvania Offer
         </p>
         <h3 className="text-xl sm:text-2xl font-extrabold text-white mt-1">
-          Save $250 on Gutter Guard Installation
+          {"Veterans & Seniors: $250 or 10% off, whichever is greater"}
         </h3>
         <p className="text-emerald-50 text-xs sm:text-sm mt-2 leading-relaxed">
-          Seniors and military get 10% off instead — whichever saves more. New
-          installations only. Discounts cannot be combined.
+          Free, no-pressure estimate from the owner-installer.
         </p>
       </div>
 
@@ -146,7 +145,7 @@ export function LeadForm() {
               Submitting...
             </>
           ) : (
-            "Claim My $250 Savings"
+            "Get My Free Estimate"
           )}
         </button>
 

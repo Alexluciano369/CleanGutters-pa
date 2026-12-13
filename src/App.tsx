@@ -211,11 +211,11 @@ function TrustBar() {
     <section className="bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 text-center">
-          <TrustStat icon={<Star className="w-5 h-5" />} value="5-Star Rated" label="On Google" />
+          <TrustStat icon={<Star className="w-5 h-5" />} value="4.98★ Rated" label="47 Google Reviews" />
           <TrustStat icon={<HardHat className="w-5 h-5" />} value="Professionally Installed" label="By Local Rep" />
           <TrustStat icon={<UserCheck className="w-5 h-5" />} value="Free Estimates" label="No Pressure" />
           <TrustStat icon={<Award className="w-5 h-5" />} value="Since 2009" label="Serving Homeowners" />
-          <TrustStat icon={<ShieldCheck className="w-5 h-5" />} value="$2 Million" label="Liability Coverage" />
+          <TrustStat icon={<ShieldCheck className="w-5 h-5" />} value="Fully Insured" label="Owner-Installed" />
           <TrustStat icon={<Shield className="w-5 h-5" />} value="Lifetime" label="Transferable Warranty" />
         </div>
       </div>
@@ -450,7 +450,7 @@ function WhyCleanGutters() {
 
               <WhyCheck text="Genuine stainless-steel micro-mesh" />
               <WhyCheck text="Lifetime transferable warranty" />
-              <WhyCheck text="Fully insured with $2 million liability coverage" />
+              <WhyCheck text="Fully insured" />
               <WhyCheck text="Free, no-pressure estimates" />
             </div>
 
@@ -521,7 +521,7 @@ function Warranty() {
               </div>
               <div className="flex items-center justify-center gap-2">
                 <Shield className="w-5 h-5 text-emerald-600" />
-                <span>$2 million liability coverage</span>
+                <span>Fully insured</span>
               </div>
               <div className="flex items-center justify-center gap-2">
                 <HardHat className="w-5 h-5 text-emerald-600" />
@@ -569,15 +569,15 @@ function Reviews() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div className="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-semibold px-4 py-2 rounded-full mb-6">
           <Star className="w-4 h-4 fill-emerald-500 text-emerald-500" />
-          5-Star Rated on Google
+          4.98★ from 47 Google Reviews
         </div>
 
         <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-          5-Star Rated on Google
+          Rated 4.98★ from 47 Google Reviews
         </h2>
 
         <p className="mt-4 text-lg text-slate-600 leading-relaxed">
-          CleanGutters has a current five-star Google rating. Read what
+          CleanGutters is rated 4.98 out of 5 from 47 Google reviews. Read what
           homeowners have shared about their gutter guard installations and
           service experience.
         </p>
@@ -801,9 +801,9 @@ function FinalCTA() {
           <CTAPoint text="Professionally installed through your local CleanGutters representative" />
           <CTAPoint text="Free, no-pressure estimate" />
           <CTAPoint text="Lifetime transferable warranty" />
-          <CTAPoint text="Fully insured with $2 million liability coverage" />
+          <CTAPoint text="Fully insured" />
           <CTAPoint text="Cherry Hill, NJ headquarters serving North Wales and nearby Pennsylvania communities" />
-          <CTAPoint text="5-Star Rated on Google" />
+          <CTAPoint text="4.98★ from 47 Google reviews" />
         </div>
       </div>
     </section>
@@ -874,8 +874,8 @@ function Footer() {
         <div className="pt-8 border-t border-slate-800 text-center text-sm">
           <p>&copy; {new Date().getFullYear()} CleanGutters Lighting. All rights reserved.</p>
           <p className="mt-2 text-slate-500">
-            Lifetime transferable warranty &middot; Fully insured with $2 million
-            liability coverage &middot; 5-Star Rated on Google
+            Lifetime transferable warranty &middot; Fully insured &middot; 4.98★ from 47
+            Google reviews
           </p>
         </div>
       </div>
