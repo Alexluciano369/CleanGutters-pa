@@ -160,7 +160,7 @@ const pages: Record<PageKey, PageConfig> = {
     cta: "Request My Installation Estimate",
     icon: Droplets,
     bullets: [
-      "Custom seamless gutter runs",
+      "Custom 5-inch and 6-inch seamless gutter runs",
       "Correct pitch and secure attachment",
       "Downspouts placed for drainage",
       "Optional permanent micro-mesh protection",
@@ -238,6 +238,7 @@ export function ServiceLandingPage() {
       <Header />
       <Hero page={page} />
       <TrustStrip />
+      <ClaimStrip pageKey={pageKey} />
       <ServiceNavigation />
       <Details page={page} />
       <BeforeAfter />
@@ -377,6 +378,17 @@ function TrustStrip() {
     </section>
   );
 }
+function ClaimStrip({ pageKey }: { pageKey: PageKey }) {
+  const claims = [
+    "Maintenance-free gutter guards",
+    "Money-back guarantee",
+    "Same-day & next-day installs available",
+    "Same-week appointments",
+    "Financing available",
+    ...(pageKey === "guards" ? ["Keeps out pests & birds", "No more ladder climbing"] : []),
+  ];
+  return <section className="border-b border-slate-200 bg-emerald-50"><ul className="mx-auto flex max-w-7xl flex-wrap justify-center gap-x-6 gap-y-2 px-4 py-4 text-sm font-bold text-emerald-900">{claims.map((c) => <li key={c} className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />{c}</li>)}</ul></section>;
+}
 function Trust({ value, label }: { value: string; label: string }) { return <div><div className="text-xl font-black text-slate-950">{value}</div><div className="text-sm text-slate-500">{label}</div></div>; }
 
 function ServiceNavigation() {
@@ -397,7 +409,7 @@ function Inspection({ pageKey }: { pageKey: PageKey }) {
 }
 
 function ServiceArea() {
-  return <section id="service-area" className="bg-slate-50 py-16"><div className="mx-auto max-w-7xl px-4 text-center sm:px-6"><div className="inline-flex items-center gap-2 font-bold text-emerald-700"><MapPin className="h-5 w-5" />Serving Eastern Pennsylvania</div><h2 className="mt-2 text-3xl font-black">Local Gutter Services. Work Done by the Owner.</h2><p className="mx-auto mt-4 max-w-3xl text-slate-600">Gutter guards, cleaning, repairs and seamless gutter installation for Eastern Pennsylvania homeowners. Call Alex for a free, no-pressure estimate.</p><div className="mx-auto mt-8 flex max-w-5xl flex-wrap justify-center gap-2">{COUNTIES.map((county) => <span key={county} className="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold">{county} County</span>)}</div></div></section>;
+  return <section id="service-area" className="bg-slate-50 py-16"><div className="mx-auto max-w-7xl px-4 text-center sm:px-6"><div className="inline-flex items-center gap-2 font-bold text-emerald-700"><MapPin className="h-5 w-5" />Serving Eastern Pennsylvania</div><h2 className="mt-2 text-3xl font-black">Local Gutter Services. Work Done by the Owner.</h2><p className="mx-auto mt-4 max-w-3xl text-slate-600">Gutter guards, cleaning, repairs and seamless gutter installation for Eastern Pennsylvania homeowners, including North Wales and the rest of Bucks and Montgomery counties. Call Alex for a free, no-pressure estimate.</p><div className="mx-auto mt-8 flex max-w-5xl flex-wrap justify-center gap-2">{COUNTIES.map((county) => <span key={county} className="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold">{county} County</span>)}</div></div></section>;
 }
 
 function Proof() {
