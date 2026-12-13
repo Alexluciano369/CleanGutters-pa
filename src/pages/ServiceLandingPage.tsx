@@ -293,7 +293,7 @@ function Hero({ page }: { page: PageConfig }) {
             4.98★ from 47 Google reviews
           </a>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-200">{page.intro}</p>
-          <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+          <ul id="warranty" className="mt-7 grid gap-3 sm:grid-cols-2">
             {page.bullets.map((bullet) => <li key={bullet} className="flex items-start gap-2 text-slate-100"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />{bullet}</li>)}
           </ul>
           <a href={`tel:${PHONE_TEL}`} onClick={trackTelephoneClick} className="mt-8 inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3.5 font-bold text-white"><Phone className="h-5 w-5" />Call {PHONE}</a>
@@ -341,7 +341,7 @@ function LeadForm({ page }: { page: PageConfig }) {
   }
 
   return (
-    <div id="estimate" className="scroll-mt-24 rounded-2xl bg-white p-6 shadow-2xl sm:p-7">
+    <div id="estimate" className="scroll-mt-24 rounded-2xl bg-white p-6 shadow-2xl sm:p-7"><span id="lead-form" className="block scroll-mt-24" aria-hidden="true" />
       {page.service === "Gutter Guard Installation" && <GuardOfferCard />}
       {status === "success" ? (
         <div className="py-10 text-center"><CheckCircle2 className="mx-auto h-14 w-14 text-emerald-600" /><h2 className="mt-4 text-2xl font-black">Your request is in.</h2><p className="mt-2 text-slate-600">Alex will call you about your Pennsylvania gutter project.</p></div>
@@ -389,7 +389,7 @@ function Details({ page }: { page: PageConfig }) {
 }
 
 function BeforeAfter() {
-  return <section id="real-guard-before-after" className="bg-white py-16"><div className="mx-auto max-w-5xl px-4 sm:px-6"><div className="mx-auto max-w-3xl text-center"><p className="font-bold text-emerald-700">Real local installation</p><h2 className="mt-2 text-3xl font-black sm:text-4xl">Before &amp; After: Open Gutter to Micro-Mesh Protection</h2><p className="mt-4 text-slate-600">The same roofline before and after Alex installed stainless-steel micro-mesh protection.</p></div><div className="mx-auto mt-9 grid max-w-3xl gap-5 sm:grid-cols-2"><figure className="relative overflow-hidden rounded-2xl bg-slate-100 shadow-xl"><picture><source srcSet="/images/gutter-guard-before-real-job.webp" type="image/webp" /><img src="/images/gutter-guard-before-real-job.jpg" alt="Before gutter guard installation: open gutter on a local home" loading="lazy" decoding="async" width="960" height="1280" className="h-auto w-full" /></picture><figcaption className="absolute bottom-4 left-4 rounded-full bg-slate-950/90 px-4 py-2 font-black text-white">Before</figcaption></figure><figure className="relative overflow-hidden rounded-2xl bg-slate-100 shadow-xl"><picture><source srcSet="/images/gutter-guard-after-real-job.webp" type="image/webp" /><img src="/images/gutter-guard-after-real-job.jpg" alt="After gutter guard installation: stainless-steel micro-mesh fitted to the same roofline" loading="lazy" decoding="async" width="960" height="1280" className="h-auto w-full" /></picture><figcaption className="absolute bottom-4 left-4 rounded-full bg-emerald-600 px-4 py-2 font-black text-white">After</figcaption></figure></div><p className="mx-auto mt-5 max-w-2xl text-center text-sm leading-relaxed text-slate-500">Real CleanGutters Lighting work—owner-installed, not a stock photo.</p></div></section>;
+  return <section id="real-guard-before-after" className="bg-white py-16"><span id="micro-mesh" className="block scroll-mt-24" aria-hidden="true" /><div className="mx-auto max-w-5xl px-4 sm:px-6"><div className="mx-auto max-w-3xl text-center"><p className="font-bold text-emerald-700">Real local installation</p><h2 className="mt-2 text-3xl font-black sm:text-4xl">Before &amp; After: Open Gutter to Micro-Mesh Protection</h2><p className="mt-4 text-slate-600">The same roofline before and after Alex installed stainless-steel micro-mesh protection.</p></div><div className="mx-auto mt-9 grid max-w-3xl gap-5 sm:grid-cols-2"><figure className="relative overflow-hidden rounded-2xl bg-slate-100 shadow-xl"><picture><source srcSet="/images/gutter-guard-before-real-job.webp" type="image/webp" /><img src="/images/gutter-guard-before-real-job.jpg" alt="Before gutter guard installation: open gutter on a local home" loading="lazy" decoding="async" width="960" height="1280" className="h-auto w-full" /></picture><figcaption className="absolute bottom-4 left-4 rounded-full bg-slate-950/90 px-4 py-2 font-black text-white">Before</figcaption></figure><figure className="relative overflow-hidden rounded-2xl bg-slate-100 shadow-xl"><picture><source srcSet="/images/gutter-guard-after-real-job.webp" type="image/webp" /><img src="/images/gutter-guard-after-real-job.jpg" alt="After gutter guard installation: stainless-steel micro-mesh fitted to the same roofline" loading="lazy" decoding="async" width="960" height="1280" className="h-auto w-full" /></picture><figcaption className="absolute bottom-4 left-4 rounded-full bg-emerald-600 px-4 py-2 font-black text-white">After</figcaption></figure></div><p className="mx-auto mt-5 max-w-2xl text-center text-sm leading-relaxed text-slate-500">Real CleanGutters Lighting work—owner-installed, not a stock photo.</p></div></section>;
 }
 
 function Inspection({ pageKey }: { pageKey: PageKey }) {
@@ -397,7 +397,7 @@ function Inspection({ pageKey }: { pageKey: PageKey }) {
 }
 
 function ServiceArea() {
-  return <section className="bg-slate-50 py-16"><div className="mx-auto max-w-7xl px-4 text-center sm:px-6"><div className="inline-flex items-center gap-2 font-bold text-emerald-700"><MapPin className="h-5 w-5" />Serving Eastern Pennsylvania</div><h2 className="mt-2 text-3xl font-black">Local Gutter Services. Work Done by the Owner.</h2><p className="mx-auto mt-4 max-w-3xl text-slate-600">Gutter guards, cleaning, repairs and seamless gutter installation for Eastern Pennsylvania homeowners. Call Alex for a free, no-pressure estimate.</p><div className="mx-auto mt-8 flex max-w-5xl flex-wrap justify-center gap-2">{COUNTIES.map((county) => <span key={county} className="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold">{county} County</span>)}</div></div></section>;
+  return <section id="service-area" className="bg-slate-50 py-16"><div className="mx-auto max-w-7xl px-4 text-center sm:px-6"><div className="inline-flex items-center gap-2 font-bold text-emerald-700"><MapPin className="h-5 w-5" />Serving Eastern Pennsylvania</div><h2 className="mt-2 text-3xl font-black">Local Gutter Services. Work Done by the Owner.</h2><p className="mx-auto mt-4 max-w-3xl text-slate-600">Gutter guards, cleaning, repairs and seamless gutter installation for Eastern Pennsylvania homeowners. Call Alex for a free, no-pressure estimate.</p><div className="mx-auto mt-8 flex max-w-5xl flex-wrap justify-center gap-2">{COUNTIES.map((county) => <span key={county} className="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold">{county} County</span>)}</div></div></section>;
 }
 
 function Proof() {
