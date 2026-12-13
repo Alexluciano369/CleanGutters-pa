@@ -255,7 +255,7 @@ export function ServiceLandingPage() {
 function Header() {
   return (
     <>
-      <div className="bg-amber-300 px-4 py-3 text-center text-sm font-black text-amber-950 sm:text-base">SENIORS SAVE 10% — or take $250 off, whichever saves more. New installations only · Cannot combine.</div>
+      <div className="bg-amber-300 px-4 py-3 text-center text-sm font-black text-amber-950 sm:text-base">Veterans &amp; Seniors: $250 or 10% off, whichever is greater</div>
       <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
         <a href="/" className="font-extrabold tracking-tight text-xl">Clean<span className="text-emerald-600">Gutters</span> Lighting</a>
@@ -290,7 +290,7 @@ function Hero({ page }: { page: PageConfig }) {
           <h1 className="max-w-3xl text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl">{page.h1}</h1>
           <a href={REVIEWS_URL} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-amber-300">
             <Star className="h-4 w-4 fill-current" />
-            5.0★ Google rating
+            4.98★ from 47 Google reviews
           </a>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-200">{page.intro}</p>
           <ul className="mt-7 grid gap-3 sm:grid-cols-2">
@@ -367,11 +367,11 @@ function TrustStrip() {
   return (
     <section className="border-b border-slate-200 bg-white">
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-5 px-4 py-7 text-center sm:grid-cols-4">
-        <Trust value="18 Years" label="Gutter experience" />
+        <Trust value="Since 2009" label="Installing gutters" />
         <Trust value="1,000+" label="Homes served" />
-        <Trust value="$2 Million" label="Liability coverage" />
+        <Trust value="Fully Insured" label="Owner-installed" />
         <a href={REVIEWS_URL} target="_blank" rel="noreferrer" className="block rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
-          <Trust value="5.0★" label="Google rating" />
+          <Trust value="4.98★" label="47 Google reviews" />
         </a>
       </div>
     </section>
@@ -408,13 +408,12 @@ function Proof() {
         <img src="/images/gutter-guard-micro-mesh-installed.webp" alt="Real stainless-steel micro-mesh gutter guard installed by CleanGutters Lighting" width={960} height={1280} loading="lazy" decoding="async" className="rounded-2xl shadow-xl" />
         <div>
           <div className="flex gap-1 text-amber-500">{[1,2,3,4,5].map((n) => <Star key={n} className="h-6 w-6 fill-current" />)}</div>
-          <h2 className="mt-4 text-3xl font-black">5.0★ Google rating</h2>
-          <p className="mt-3 text-slate-600">CleanGutters has a current five-star Google rating. The written reviews live on Google.</p>
+          <h2 className="mt-4 text-3xl font-black">4.98★ from 47 Google reviews</h2>
+          <p className="mt-3 text-slate-600">CleanGutters is rated 4.98 out of 5 from 47 Google reviews. The written reviews live on Google.</p>
           <ul className="mt-6 space-y-4 text-slate-700">
-            <li><strong>18 years</strong> of gutter experience</li>
+            <li><strong>Since 2009</strong> installing gutters and gutter guards</li>
             <li><strong>1,000+ homes</strong> served across the region</li>
             <li><strong>Owner-installed</strong> work instead of rotating subcontractors</li>
-            <li><strong>40–60% less</strong> than large national guard companies on comparable projects</li>
           </ul>
           <a href={REVIEWS_URL} target="_blank" rel="noreferrer" className="mt-7 inline-flex items-center gap-2 font-black text-emerald-700">Read Google reviews <ArrowRight className="h-4 w-4" /></a>
         </div>

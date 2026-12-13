@@ -9,13 +9,13 @@ export function GuardOfferCard() {
       <div className="flex items-start gap-3">
         <BadgeDollarSign className="mt-0.5 h-7 w-7 shrink-0 text-emerald-700" />
         <div>
-          <p className="text-xl font-black">$250 Off Gutter Guard Installation</p>
-          <p className="mt-1 font-bold text-emerald-800">Or 10% off for seniors and military—whichever saves you more.</p>
+          <p className="text-xl font-black">{"Veterans & Seniors: $250 or 10% off, whichever is greater"}</p>
+          <p className="mt-1 font-bold text-emerald-800">On gutter guard installation.</p>
         </div>
       </div>
       <div className="mt-3 flex items-start gap-2 text-sm text-slate-700">
         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
-        <p>New installations only. Discounts cannot be combined.</p>
+        <p>Free, no-pressure estimate.</p>
       </div>
     </section>
   );

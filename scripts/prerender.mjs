@@ -150,12 +150,10 @@ for (const route of routes) {
       'id="estimate-phone"',
       'tel:+12154691244',
       '(215) 469-1244',
-      '$250 Off Gutter Guard Installation',
-      '10% off for seniors and military',
+      'Veterans &amp; Seniors: $250 or 10% off, whichever is greater',
       'Call Now',
       'Free Estimate',
       'hero-mobile.webp',
-      'SENIORS SAVE 10%',
       "gtag('config', 'AW-18146670851/OnzICJfTuoAdEIPygM1D', { 'phone_conversion_number': '(215) 469-1244' });",
     ];
     for (const needle of required) {
