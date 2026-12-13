@@ -12,7 +12,9 @@ import {
   Star,
   Wrench,
 } from "lucide-react";
+import { GuardOfferCard } from "@/components/GuardOffer";
 import { createSubmissionId, LEAD_ERROR_MESSAGE, submitLead } from "@/lib/leads";
+import { requestPath } from "@/lib/request-path";
 import {
   trackConfirmedLead,
   trackGoogleAdsLeadConversion,
@@ -158,7 +160,7 @@ const pages: Record<PageKey, PageConfig> = {
     cta: "Request My Installation Estimate",
     icon: Droplets,
     bullets: [
-      "Custom seamless gutter runs",
+      "Custom 5-inch and 6-inch seamless gutter runs",
       "Correct pitch and secure attachment",
       "Downspouts placed for drainage",
       "Optional permanent micro-mesh protection",
@@ -190,7 +192,7 @@ function setMeta(name: string, content: string) {
 }
 
 export function ServiceLandingPage() {
-  const pageKey = keyFromPath(window.location.pathname.replace(/\/+$/, "") || "/");
+  const pageKey = keyFromPath(requestPath());
   const page = pages[pageKey];
 
   useEffect(() => {
@@ -236,6 +238,7 @@ export function ServiceLandingPage() {
       <Header />
       <Hero page={page} />
       <TrustStrip />
+      <ClaimStrip pageKey={pageKey} />
       <ServiceNavigation />
       <Details page={page} />
       <BeforeAfter />
@@ -253,7 +256,7 @@ export function ServiceLandingPage() {
 function Header() {
   return (
     <>
-      <div className="bg-amber-300 px-4 py-3 text-center text-sm font-black text-amber-950 sm:text-base">SENIORS SAVE 10% — or take $250 off, whichever saves more. New installations only · Cannot combine.</div>
+      <div className="bg-amber-300 px-4 py-3 text-center text-sm font-black text-amber-950 sm:text-base">Veterans &amp; Seniors: $250 or 10% off, whichever is greater</div>
       <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
         <a href="/" className="font-extrabold tracking-tight text-xl">Clean<span className="text-emerald-600">Gutters</span> Lighting</a>
@@ -268,17 +271,30 @@ function Header() {
 }
 
 function Hero({ page }: { page: PageConfig }) {
-  const Icon = page.icon;
   return (
     <section className="relative overflow-hidden bg-slate-950">
-      <img src="/images/cleangutters-completed-roofline.webp" alt="Real CleanGutters Lighting gutter guard installation on an Eastern Pennsylvania home" className="absolute inset-0 h-full w-full object-cover opacity-35" />
+      <picture>
+        <source media="(max-width: 640px)" srcSet="/images/hero-mobile.webp" type="image/webp" />
+        <source media="(min-width: 641px)" srcSet="/images/hero-desktop.webp" type="image/webp" />
+        <img
+          src="/images/hero-mobile.webp"
+          alt="Real CleanGutters Lighting gutter guard installation on an Eastern Pennsylvania home"
+          width={720}
+          height={960}
+          className="absolute inset-0 h-full w-full object-cover opacity-35"
+        />
+      </picture>
       <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/95 to-emerald-950/70" />
       <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_420px] lg:py-20">
         <div>
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-sm font-bold text-emerald-100"><MapPin className="h-4 w-4" />{page.eyebrow}</div>
           <h1 className="max-w-3xl text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl">{page.h1}</h1>
+          <a href={REVIEWS_URL} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-amber-300">
+            <Star className="h-4 w-4 fill-current" />
+            4.98★ from 47 Google reviews
+          </a>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-200">{page.intro}</p>
-          <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+          <ul id="warranty" className="mt-7 grid gap-3 sm:grid-cols-2">
             {page.bullets.map((bullet) => <li key={bullet} className="flex items-start gap-2 text-slate-100"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />{bullet}</li>)}
           </ul>
           <a href={`tel:${PHONE_TEL}`} onClick={trackTelephoneClick} className="mt-8 inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3.5 font-bold text-white"><Phone className="h-5 w-5" />Call {PHONE}</a>
@@ -326,7 +342,8 @@ function LeadForm({ page }: { page: PageConfig }) {
   }
 
   return (
-    <div id="estimate" className="scroll-mt-24 rounded-2xl bg-white p-6 shadow-2xl sm:p-7">
+    <div id="estimate" className="scroll-mt-24 rounded-2xl bg-white p-6 shadow-2xl sm:p-7"><span id="lead-form" className="block scroll-mt-24" aria-hidden="true" />
+      {page.service === "Gutter Guard Installation" && <GuardOfferCard />}
       {status === "success" ? (
         <div className="py-10 text-center"><CheckCircle2 className="mx-auto h-14 w-14 text-emerald-600" /><h2 className="mt-4 text-2xl font-black">Your request is in.</h2><p className="mt-2 text-slate-600">Alex will call you about your Pennsylvania gutter project.</p></div>
       ) : (
@@ -348,7 +365,29 @@ function LeadForm({ page }: { page: PageConfig }) {
 }
 
 function TrustStrip() {
-  return <section className="border-b border-slate-200 bg-white"><div className="mx-auto grid max-w-7xl grid-cols-2 gap-5 px-4 py-7 text-center sm:grid-cols-4"><Trust value="18 Years" label="Gutter experience" /><Trust value="1,000+" label="Homes served" /><Trust value="$2 Million" label="Liability coverage" /><Trust value="5.0★" label="Google rating" /></div></section>;
+  return (
+    <section className="border-b border-slate-200 bg-white">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-5 px-4 py-7 text-center sm:grid-cols-4">
+        <Trust value="Since 2009" label="Installing gutters" />
+        <Trust value="1,000+" label="Homes served" />
+        <Trust value="Fully Insured" label="Owner-installed" />
+        <a href={REVIEWS_URL} target="_blank" rel="noreferrer" className="block rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
+          <Trust value="4.98★" label="47 Google reviews" />
+        </a>
+      </div>
+    </section>
+  );
+}
+function ClaimStrip({ pageKey }: { pageKey: PageKey }) {
+  const claims = [
+    "Maintenance-free gutter guards",
+    "Money-back guarantee",
+    "Same-day & next-day installs available",
+    "Same-week appointments",
+    "Financing available",
+    ...(pageKey === "guards" ? ["Keeps out pests & birds", "No more ladder climbing"] : []),
+  ];
+  return <section className="border-b border-slate-200 bg-emerald-50"><ul className="mx-auto flex max-w-7xl flex-wrap justify-center gap-x-6 gap-y-2 px-4 py-4 text-sm font-bold text-emerald-900">{claims.map((c) => <li key={c} className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />{c}</li>)}</ul></section>;
 }
 function Trust({ value, label }: { value: string; label: string }) { return <div><div className="text-xl font-black text-slate-950">{value}</div><div className="text-sm text-slate-500">{label}</div></div>; }
 
@@ -362,19 +401,37 @@ function Details({ page }: { page: PageConfig }) {
 }
 
 function BeforeAfter() {
-  return <section id="real-guard-before-after" className="bg-white py-16"><div className="mx-auto max-w-5xl px-4 sm:px-6"><div className="mx-auto max-w-3xl text-center"><p className="font-bold text-emerald-700">Real local installation</p><h2 className="mt-2 text-3xl font-black sm:text-4xl">Before &amp; After: Open Gutter to Micro-Mesh Protection</h2><p className="mt-4 text-slate-600">The same roofline before and after Alex installed stainless-steel micro-mesh protection.</p></div><div className="mx-auto mt-9 grid max-w-3xl gap-5 sm:grid-cols-2"><figure className="relative overflow-hidden rounded-2xl bg-slate-100 shadow-xl"><picture><source srcSet="/images/gutter-guard-before-real-job.webp" type="image/webp" /><img src="/images/gutter-guard-before-real-job.jpg" alt="Before gutter guard installation: open gutter on a local home" loading="lazy" width="768" height="1024" className="h-auto w-full" /></picture><figcaption className="absolute bottom-4 left-4 rounded-full bg-slate-950/90 px-4 py-2 font-black text-white">Before</figcaption></figure><figure className="relative overflow-hidden rounded-2xl bg-slate-100 shadow-xl"><picture><source srcSet="/images/gutter-guard-after-real-job.webp" type="image/webp" /><img src="/images/gutter-guard-after-real-job.jpg" alt="After gutter guard installation: stainless-steel micro-mesh fitted to the same roofline" loading="lazy" width="768" height="1024" className="h-auto w-full" /></picture><figcaption className="absolute bottom-4 left-4 rounded-full bg-emerald-600 px-4 py-2 font-black text-white">After</figcaption></figure></div><p className="mx-auto mt-5 max-w-2xl text-center text-sm leading-relaxed text-slate-500">Real CleanGutters Lighting work—owner-installed, not a stock photo.</p></div></section>;
+  return <section id="real-guard-before-after" className="bg-white py-16"><span id="micro-mesh" className="block scroll-mt-24" aria-hidden="true" /><div className="mx-auto max-w-5xl px-4 sm:px-6"><div className="mx-auto max-w-3xl text-center"><p className="font-bold text-emerald-700">Real local installation</p><h2 className="mt-2 text-3xl font-black sm:text-4xl">Before &amp; After: Open Gutter to Micro-Mesh Protection</h2><p className="mt-4 text-slate-600">The same roofline before and after Alex installed stainless-steel micro-mesh protection.</p></div><div className="mx-auto mt-9 grid max-w-3xl gap-5 sm:grid-cols-2"><figure className="relative overflow-hidden rounded-2xl bg-slate-100 shadow-xl"><picture><source srcSet="/images/gutter-guard-before-real-job.webp" type="image/webp" /><img src="/images/gutter-guard-before-real-job.jpg" alt="Before gutter guard installation: open gutter on a local home" loading="lazy" decoding="async" width="960" height="1280" className="h-auto w-full" /></picture><figcaption className="absolute bottom-4 left-4 rounded-full bg-slate-950/90 px-4 py-2 font-black text-white">Before</figcaption></figure><figure className="relative overflow-hidden rounded-2xl bg-slate-100 shadow-xl"><picture><source srcSet="/images/gutter-guard-after-real-job.webp" type="image/webp" /><img src="/images/gutter-guard-after-real-job.jpg" alt="After gutter guard installation: stainless-steel micro-mesh fitted to the same roofline" loading="lazy" decoding="async" width="960" height="1280" className="h-auto w-full" /></picture><figcaption className="absolute bottom-4 left-4 rounded-full bg-emerald-600 px-4 py-2 font-black text-white">After</figcaption></figure></div><p className="mx-auto mt-5 max-w-2xl text-center text-sm leading-relaxed text-slate-500">Real CleanGutters Lighting work—owner-installed, not a stock photo.</p></div></section>;
 }
 
 function Inspection({ pageKey }: { pageKey: PageKey }) {
-  return <section className="bg-slate-950 py-16 text-white"><div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-2"><div><picture><source srcSet="/images/alex-owner-installing-gutter-guards.webp" type="image/webp" /><img src="/images/alex-owner-installing-gutter-guards.jpg" alt="Alex, owner of CleanGutters Lighting, personally working on a local roof" loading="lazy" className="mb-7 h-[420px] w-full rounded-2xl object-cover shadow-xl" /></picture><p className="font-bold text-emerald-400">Owner-installed craftsmanship</p><h2 className="mt-2 text-3xl font-black">Alex Looks at the Entire Water Path</h2><p className="mt-4 leading-relaxed text-slate-300">Every estimate considers the roof runoff, gutters, seams, pitch, downspouts, fascia and where the water lands. You get the smallest sensible fix—not a one-size-fits-all sales pitch.</p></div><div className="rounded-2xl border border-slate-700 bg-slate-900 p-7"><ul className="space-y-4">{["Cleaning when debris is the only problem","Repair when the existing system can be saved","Replacement when gutters are failing","Micro-mesh guards when repeat cleaning is the real cost"].map((x) => <li key={x} className="flex gap-3"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />{x}</li>)}</ul>{pageKey === "cleaning" && <p className="mt-5 text-sm text-slate-400">Cleaning is the starting point—not a reason to push work your home does not need.</p>}</div></div></section>;
+  return <section className="bg-slate-950 py-16 text-white"><div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-2"><div><picture><source srcSet="/images/alex-owner-installing-gutter-guards.webp" type="image/webp" /><img src="/images/alex-owner-installing-gutter-guards.jpg" alt="Alex, owner of CleanGutters Lighting, personally working on a local roof" loading="lazy" decoding="async" width="960" height="1280" className="mb-7 h-[420px] w-full rounded-2xl object-cover shadow-xl" /></picture><p className="font-bold text-emerald-400">Owner-installed craftsmanship</p><h2 className="mt-2 text-3xl font-black">Alex Looks at the Entire Water Path</h2><p className="mt-4 leading-relaxed text-slate-300">Every estimate considers the roof runoff, gutters, seams, pitch, downspouts, fascia and where the water lands. You get the smallest sensible fix—not a one-size-fits-all sales pitch.</p></div><div className="rounded-2xl border border-slate-700 bg-slate-900 p-7"><ul className="space-y-4">{["Cleaning when debris is the only problem","Repair when the existing system can be saved","Replacement when gutters are failing","Micro-mesh guards when repeat cleaning is the real cost"].map((x) => <li key={x} className="flex gap-3"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />{x}</li>)}</ul>{pageKey === "cleaning" && <p className="mt-5 text-sm text-slate-400">Cleaning is the starting point—not a reason to push work your home does not need.</p>}</div></div></section>;
 }
 
 function ServiceArea() {
-  return <section className="bg-slate-50 py-16"><div className="mx-auto max-w-7xl px-4 text-center sm:px-6"><div className="inline-flex items-center gap-2 font-bold text-emerald-700"><MapPin className="h-5 w-5" />Serving Eastern Pennsylvania</div><h2 className="mt-2 text-3xl font-black">Local Gutter Services. Work Done by the Owner.</h2><p className="mx-auto mt-4 max-w-3xl text-slate-600">Gutter guards, cleaning, repairs and seamless gutter installation for Eastern Pennsylvania homeowners. Call Alex for a free, no-pressure estimate.</p><div className="mx-auto mt-8 flex max-w-5xl flex-wrap justify-center gap-2">{COUNTIES.map((county) => <span key={county} className="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold">{county} County</span>)}</div></div></section>;
+  return <section id="service-area" className="bg-slate-50 py-16"><div className="mx-auto max-w-7xl px-4 text-center sm:px-6"><div className="inline-flex items-center gap-2 font-bold text-emerald-700"><MapPin className="h-5 w-5" />Serving Eastern Pennsylvania</div><h2 className="mt-2 text-3xl font-black">Local Gutter Services. Work Done by the Owner.</h2><p className="mx-auto mt-4 max-w-3xl text-slate-600">Gutter guards, cleaning, repairs and seamless gutter installation for Eastern Pennsylvania homeowners, including North Wales and the rest of Bucks and Montgomery counties. Call Alex for a free, no-pressure estimate.</p><div className="mx-auto mt-8 flex max-w-5xl flex-wrap justify-center gap-2">{COUNTIES.map((county) => <span key={county} className="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold">{county} County</span>)}</div></div></section>;
 }
 
 function Proof() {
-  return <section className="py-16"><div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2"><img src="/images/gutter-guard-micro-mesh-installed.webp" alt="Real stainless-steel micro-mesh gutter guard installed by CleanGutters Lighting" className="rounded-2xl shadow-xl" /><div><div className="flex gap-1 text-amber-500">{[1,2,3,4,5].map((n) => <Star key={n} className="h-6 w-6 fill-current" />)}</div><h2 className="mt-4 text-3xl font-black">Gutter Protection Installed by Alex Personally</h2><ul className="mt-6 space-y-4 text-slate-700"><li><strong>18 years</strong> of gutter experience</li><li><strong>1,000+ homes</strong> served across the region</li><li><strong>Owner-installed</strong> work instead of rotating subcontractors</li><li><strong>40–60% less</strong> than large national guard companies on comparable projects</li></ul><a href={REVIEWS_URL} target="_blank" rel="noreferrer" className="mt-7 inline-flex items-center gap-2 font-black text-emerald-700">Read Google reviews <ArrowRight className="h-4 w-4" /></a></div></div></section>;
+  return (
+    <section id="reviews" className="py-16">
+      {/* Review count and written testimonials are not in this repo. Do not invent them. */}
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
+        <img src="/images/gutter-guard-micro-mesh-installed.webp" alt="Real stainless-steel micro-mesh gutter guard installed by CleanGutters Lighting" width={960} height={1280} loading="lazy" decoding="async" className="rounded-2xl shadow-xl" />
+        <div>
+          <div className="flex gap-1 text-amber-500">{[1,2,3,4,5].map((n) => <Star key={n} className="h-6 w-6 fill-current" />)}</div>
+          <h2 className="mt-4 text-3xl font-black">4.98★ from 47 Google reviews</h2>
+          <p className="mt-3 text-slate-600">CleanGutters is rated 4.98 out of 5 from 47 Google reviews. The written reviews live on Google.</p>
+          <ul className="mt-6 space-y-4 text-slate-700">
+            <li><strong>Since 2009</strong> installing gutters and gutter guards</li>
+            <li><strong>1,000+ homes</strong> served across the region</li>
+            <li><strong>Owner-installed</strong> work instead of rotating subcontractors</li>
+          </ul>
+          <a href={REVIEWS_URL} target="_blank" rel="noreferrer" className="mt-7 inline-flex items-center gap-2 font-black text-emerald-700">Read Google reviews <ArrowRight className="h-4 w-4" /></a>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 function FAQ({ pageKey }: { pageKey: PageKey }) {
